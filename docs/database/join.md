@@ -109,13 +109,20 @@ Es gibt verschiedene Arten von JOINs, die sich darin unterscheiden, welche Daten
 In der Praxis ist der **INNER JOIN** der am häufigsten verwendete JOIN-Typ, da wir meist nur die Datensätze sehen möchten, die tatsächlich miteinander verknüpft sind. LEFT und RIGHT JOINs kommen zum Einsatz, wenn wir auch "verwaiste" Datensätze behalten möchten - also solche, die keine Entsprechung in der anderen Tabelle haben.
 
 <div style="text-align: center;">
-    <img src="https://media.licdn.com/dms/image/v2/D4D22AQHeU4OzQVrH1g/feedshare-shrink_2048_1536/feedshare-shrink_2048_1536/0/1685862307812?e=1779321600&v=beta&t=YUaQeRYDNyXzZSnHcNu5nTeunQbC_c27dxqK6ScXPIs" alt="Join" style="width:50%; margin-bottom: 1em;">
+    <img src="../../assets/database/join/join_types_meme.jpg" alt="Join" style="width:50%; margin-bottom: 1em;">
         <figcaption>Quelle: <a href="https://www.linkedin.com/posts/chandanagrawal23_meme-sql-leetcode-share-7071019023173337088-k7BS/">LinkedIn</a></figcaption>
 </div>
 
 
 ---
 
+
+???+ example "JOIN-Typen selbst ausprobieren"
+    Wähle einen JOIN-Typ. Das Diagramm zeigt, welcher Bereich der beiden Tabellen im Ergebnis landet. Darunter siehst du die Ausgangstabellen `bestellungen` (links) und `lieferanten` (rechts) sowie das Ergebnis der Abfrage. Türkis markierte Zeilen haben einen Partner in der anderen Tabelle, orange Zeilen bleiben ohne Partner erhalten (die fehlenden Spalten werden mit `NULL` aufgefüllt), rot durchgestrichene Zeilen fallen weg. Fahre mit der Maus über eine Ergebniszeile, um zu sehen, woher sie stammt.
+
+    <div class="sql-join"></div>
+
+---
 
 ???+ info "Datenbank-Setup"
 

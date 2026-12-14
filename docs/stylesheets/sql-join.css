@@ -1,0 +1,156 @@
+/* Interaktiver Vergleich der JOIN-Typen (javascripts/sql-join.js).
+   Baut auf den Grundstilen aus sql-where.css (.sqlw-*) auf. */
+
+.sqlj-root .sqlw-ops {
+    flex-wrap: wrap;
+}
+
+/* --- Venn-Diagramm und Zusammenfassung ------------------------------------- */
+
+.sqlj-overview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6em 1.2em;
+    margin-bottom: 1em;
+}
+
+.sqlj-venn {
+    flex: 0 0 auto;
+    width: 13em;
+    height: auto;
+}
+
+.sqlj-area {
+    fill: transparent;
+    transition: fill .25s;
+}
+
+.sqlj-area.is-on {
+    fill: #00948599;
+}
+
+.sqlj-outline {
+    fill: none;
+    stroke: var(--sqlw-teal);
+    stroke-width: 2;
+}
+
+.sqlj-label {
+    fill: currentColor;
+    font-family: var(--md-code-font-family, monospace);
+    font-size: 11px;
+}
+
+.sqlj-root .sqlj-summary {
+    flex: 1 1 18em;
+    margin-bottom: 0;
+}
+
+/* --- Tabellen -------------------------------------------------------------- */
+
+.sqlj-sources {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16em, 1fr));
+    gap: 1em;
+    margin-bottom: 1em;
+}
+
+.sqlj-table {
+    overflow-x: auto;
+    padding: 2px;
+}
+
+.sqlj-caption {
+    margin-bottom: .3em;
+    font-weight: 700;
+}
+
+.sqlj-root .sqlj-rows {
+    min-width: 0;
+}
+
+.sqlj-root .sqlj-result .sqlj-rows {
+    min-width: 30em;
+}
+
+.sqlj-root .sqlw-row.sqlj-row {
+    grid-template-columns: repeat(var(--sqlj-cols), minmax(0, 1fr));
+}
+
+.sqlj-root .sqlj-result .sqlw-row.sqlj-row {
+    grid-template-columns: 6em 7em minmax(8em, 1fr) 8.5em;
+}
+
+.sqlj-cell-key,
+.sqlj-root .sqlw-cell.is-key {
+    font-weight: 700;
+}
+
+.sqlj-root .sqlw-cell.is-num {
+    text-align: left;
+}
+
+.sqlj-origin {
+    opacity: .75;
+    font-size: .9em;
+}
+
+/* Zeilen ohne Partner, die trotzdem im Ergebnis bleiben */
+.sqlw-row.is-keep {
+    border-left-color: var(--sqlw-peach);
+    background: #ffb48240;
+}
+
+/* Hervorhebung der Herkunft einer Ergebniszeile */
+.sqlj-result .sqlw-row:not(.sqlw-head) {
+    cursor: default;
+}
+
+.sqlj-result .sqlw-row:focus-visible {
+    outline: 2px solid var(--sqlw-peach);
+    outline-offset: 1px;
+}
+
+.sqlw-row.is-linked {
+    box-shadow: inset 0 0 0 2px var(--sqlw-teal);
+}
+
+/* --- Legende --------------------------------------------------------------- */
+
+.sqlj-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4em 1.2em;
+    margin-top: .8em;
+    font-size: .9em;
+}
+
+.sqlj-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: .4em;
+}
+
+.sqlj-swatch {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    border-left: .3em solid transparent;
+    border-radius: .15em;
+}
+
+.sqlj-swatch.is-in {
+    border-left-color: var(--sqlw-teal);
+    background: #00948530;
+}
+
+.sqlj-swatch.is-keep {
+    border-left-color: var(--sqlw-peach);
+    background: #ffb48240;
+}
+
+.sqlj-swatch.is-out {
+    border-left-color: var(--sqlw-red);
+    background: #e5393528;
+}

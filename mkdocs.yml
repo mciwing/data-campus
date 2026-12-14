@@ -84,6 +84,7 @@ extra_css:
   - stylesheets/slideshow.css
   - stylesheets/sql-order.css
   - stylesheets/sql-where.css
+  - stylesheets/sql-join.css
 
 markdown_extensions:
   - meta
@@ -125,6 +126,7 @@ extra_javascript:
   - javascripts/prompt-blocks.js
   - javascripts/sql-order.js
   - javascripts/sql-where.js
+  - javascripts/sql-join.js
 
 plugins:
   - glightbox
